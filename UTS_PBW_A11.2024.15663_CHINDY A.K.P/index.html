@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explore Paradise</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f0f8ff;
+        color: #000;
+        transition: background-color 0.4s, color 0.4s;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* ===== NAVBAR ===== */
+      header {
+        background-color: #c1dade;
+        padding: 10px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      header h1 {
+        font-size: 18px;
+        margin: 0;
+        color: #5596c7;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: #01579b;
+        margin-left: 10px;
+        font-weight: 500;
+      }
+
+      nav a:hover {
+        color: #4cb1e7;
+      }
+
+      .theme-buttons button {
+        border: none;
+        padding: 6px 10px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-left: 5px;
+      }
+
+      .dark-btn {
+        background-color: #333;
+        color: white;
+      }
+
+      .light-btn {
+        background-color: #b3e5fc;
+        color: black;
+      }
+
+      /* ===== SECTION ===== */
+      section {
+        padding: 60px 80px;
+      }
+
+      /* ===== HOME ===== */
+      .home {
+        background-color: #b3e5fc;
+        color: #01579b;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+
+      .home img {
+        max-width: 550px;
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      .text h2 {
+        font-size: 32px;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+
+      .text p {
+        font-size: 16px;
+        color: #4198da;
+        margin-bottom: 10px;
+      }
+
+      .text #datetime {
+        font-size: 14px;
+        color: #75c9fa;
+      }
+
+      /* search bar */
+      .search-bar {
+        margin: 15px 0;
+      }
+
+      .search-bar input {
+        padding: 8px 12px;
+        border-radius: 5px;
+        border: 1px solid #88c2e3;
+        width: 200px;
+        font-size: 14px;
+      }
+
+      .search-bar button {
+        background-color: #01579b;
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+
+      .search-bar button:hover {
+        background-color: #0277bd;
+      }
+
+      /* ===== DESTINASI ===== */
+      .destinasi-section {
+        background-color: #fff;
+        transition: background-color 0.4s;
+      }
+
+      .destinasi-section h2 {
+        text-align: center;
+        font-size: 30px;
+        margin-bottom: 40px;
+        color: #5ba5d0;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        justify-content: center;
+      }
+
+      .card {
+        background-color: #b2ebf2;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        border: none;
+        transition: background-color 0.4s, color 0.4s;
+        text-align: center;
+      }
+
+      .card img {
+        width: 100%;
+        height: 150px;
+        border-radius: 10px;
+        object-fit: cover;
+        margin-bottom: 10px;
+      }
+
+      .card-title {
+        font-size: 16px;
+        font-weight: normal;
+        margin-bottom: 10px;
+      }
+
+      .card-text {
+        font-size: 14px;
+        color: #333;
+        margin-bottom: 10px;
+      }
+
+      .card button {
+        background-color: #0288d1;
+        color: white;
+        border: none;
+        padding: 6px 10px;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      .card button:hover {
+        background-color: #0277bd;
+      }
+
+      .card-update {
+        font-size: 12px;
+        color: #d09e9e;
+        border-top: 1px solid #999;
+        padding-top: 5px;
+      }
+
+      /* Responsive grid */
+      @media (max-width: 900px) {
+        .cards {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .cards {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ===== documentation ===== */
+      .documentation {
+        background-color: #e1f5fe;
+        text-align: center;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .documentation h2 {
+        font-size: 30px;
+        color: #579ac1;
+        margin-bottom: 30px;
+      }
+
+      .gallery-slider {
+        display: flex;
+        width: 100%;
+        transition: transform 1s ease-in-out;
+      }
+
+      .gallery-slider img {
+        width: 100%;
+        height: 500px;
+        object-fit: cover;
+      }
+
+      /* ===== FOOTER ===== */
+      footer {
+        background-color: #01579b;
+        color: white;
+        text-align: center;
+        padding: 1.5rem;
+      }
+
+      .social-icons i {
+        margin: 0 10px;
+        font-size: 22px;
+        color: white;
+        cursor: pointer;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .social-icons i:hover {
+        color: #ffca28;
+      }
+
+      /* ===== DARK MODE ===== */
+      body.dark {
+        background-color: #263238;
+        color: white;
+      }
+
+      body.dark header {
+        background-color: #364c57;
+      }
+
+      body.dark nav a {
+        color: white;
+      }
+
+      body.dark .home {
+        background-color: #455a64;
+        color: white;
+      }
+
+      body.dark .destinasi-section {
+        background-color: #37474f;
+      }
+
+      body.dark .card {
+        background-color: #546e7a;
+        color: white;
+      }
+
+      body.dark .documentation {
+        background-color: #455a64;
+      }
+
+      body.dark footer {
+        background-color: #1f1f1f;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ===== NAVBAR ===== -->
+    <header>
+      <h1>Explore Paradise</h1>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#destinasi">Destinasi</a>
+        <a href="#documentation">Documentation</a>
+        <div class="theme-buttons">
+          <button class="dark-btn" onclick="setDarkMode()">🌙</button>
+          <button class="light-btn" onclick="setLightMode()">☀️</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ===== HOME ===== -->
+    <section id="home" class="home">
+      <div class="text">
+        <h2>Temukan Keindahan Alam & Kota di Indonesia</h2>
+        <p>Jelajahi pesona wisata terbaik dari Sabang sampai Merauke 🌴</p>
+
+        <!-- 🔍 Tambahan kolom pencarian -->
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Cari destinasi..." />
+          <button onclick="searchDestinasi()">
+            <i class="fa fa-search"></i> Cari
+          </button>
+        </div>
+
+        <p id="datetime"></p>
+      </div>
+      <img src="asset/tl.webp" alt="Explore Paradise" />
+    </section>
+
+    <!-- ===== DESTINASI ===== -->
+    <section id="destinasi" class="destinasi-section">
+      <h2>Destinasi</h2>
+
+      <div class="cards" id="cardsContainer">
+        <!-- Tiap card ditambahkan tombol lihat detail -->
+        <div class="card" data-title="Pulau Dewata">
+          <img src="asset/pulau dewata.jpg" alt="Bali" />
+          <h3 class="card-title">Pulau Dewata</h3>
+          <p class="card-text">
+            Pulau dengan pantai indah, pura, dan budaya yang mempesona.
+          </p>
+          <button onclick="lihatDetail('Pulau Dewata')">Lihat Detail</button>
+          <p class="card-update">Last updated 2 days ago</p>
+        </div>
+
+        <div class="card" data-title="Gunung Bromo">
+          <img src="asset/gunungbromo.jpg" alt="Gunung Bromo" />
+          <h3 class="card-title">Gunung Bromo</h3>
+          <p class="card-text">
+            Sunrise legendaris di lautan pasir Tengger — favorit fotografer.
+          </p>
+          <button onclick="lihatDetail('Gunung Bromo')">Lihat Detail</button>
+          <p class="card-update">Last updated 3 days ago</p>
+        </div>
+
+        <div class="card" data-title="Raja Ampat">
+          <img src="asset/rajaempat.jpg" alt="Raja Ampat" />
+          <h3 class="card-title">Raja Ampat</h3>
+          <p class="card-text">
+            Surga bawah laut dengan spot snorkeling dan diving kelas dunia.
+          </p>
+          <button onclick="lihatDetail('Raja Ampat')">Lihat Detail</button>
+          <p class="card-update">Last updated 1 week ago</p>
+        </div>
+
+        <div class="card" data-title="Labuan Bajo">
+          <img src="asset/labuanbajo.jpg" alt="Labuan Bajo" />
+          <h3 class="card-title">Labuan Bajo</h3>
+          <p class="card-text">
+            Gerbang menuju Taman Nasional Komodo dengan panorama laut memukau.
+          </p>
+          <button onclick="lihatDetail('Labuan Bajo')">Lihat Detail</button>
+          <p class="card-update">Last updated 1 week ago</p>
+        </div>
+
+        <div class="card" data-title="Yogyakarta">
+          <img src="asset/tugujogja.jpg" alt="Yogyakarta" />
+          <h3 class="card-title">Tips Liburan ke Yogyakarta</h3>
+          <p class="card-text">
+            Panduan menikmati Yogyakarta: candi, kuliner, dan budaya lokal.
+          </p>
+          <button onclick="lihatDetail('Yogyakarta')">Lihat Detail</button>
+          <p class="card-update">Last updated 5 days ago</p>
+        </div>
+
+        <div class="card" data-title="Bandung">
+          <img src="asset/cafebandung.jpg" alt="Bandung" />
+          <h3 class="card-title">Wisata Kuliner Bandung</h3>
+          <p class="card-text">
+            Rekomendasi tempat makan dan kafe hits di Kota Bandung.
+          </p>
+          <button onclick="lihatDetail('Bandung')">Lihat Detail</button>
+          <p class="card-update">Last updated 6 days ago</p>
+        </div>
+
+        <div class="card" data-title="Kota Tua Jakarta">
+          <img src="asset/kota tua.jpg" alt="Kota Tua Jakarta" />
+          <h3 class="card-title">Kota Tua Jakarta</h3>
+          <p class="card-text">
+            Wisata sejarah dan spot foto klasik di jantung ibu kota.
+          </p>
+          <button onclick="lihatDetail('Kota Tua Jakarta')">
+            Lihat Detail
+          </button>
+          <p class="card-update">Last updated 10 days ago</p>
+        </div>
+
+        <div class="card" data-title="Surabaya">
+          <img src="asset/surabaya.webp" alt="Surabaya" />
+          <h3 class="card-title">Menjelajahi Surabaya</h3>
+          <p class="card-text">
+            Tempat ikonik dan sejarah kota terbesar di Jawa Timur.
+          </p>
+          <button onclick="lihatDetail('Surabaya')">Lihat Detail</button>
+          <p class="card-update">Last updated 8 days ago</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DOCUMENTATION (SLIDER) ===== -->
+    <section id="documentation" class="documentation">
+      <h2>Documentation</h2>
+      <div class="gallery-slider" id="slider">
+        <img src="asset/gunungbromo.jpg" alt="Gunung Bromo" />
+        <img src="asset/rajaempat.jpg" alt="Raja Ampat" />
+        <img src="asset/labuanbajo.jpg" alt="Labuan Bajo" />
+        <img src="asset/pulau dewata.jpg" alt="Bali" />
+        <img src="asset/cafebandung.jpg" alt="Bandung" />
+        <img src="asset/kota tua.jpg" alt="Jakarta" />
+        <img src="asset/tugujogja.jpg" alt="Jogja" />
+        <img src="asset/surabaya.webp" alt="Surabaya" />
+        <img src="asset/pantaipink.webp" alt="Labuan Bajo" />
+        <img src="asset/toba.jpg" alt="Danau Toba" />
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+      <p>Connect with us</p>
+      <div class="social-icons">
+        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <p style="margin-top: 10px">
+        &copy; 2025 Explore Paradise. Chindy Agnesia Kristin Panjaitan.
+      </p>
+    </footer>
+
+    <!-- ===== SCRIPT ===== -->
+    <script>
+      function showDateTime() {
+        const now = new Date();
+        const date = now.toLocaleDateString();
+        const time = now.toLocaleTimeString();
+        document.getElementById("datetime").textContent = `${date} ${time}`;
+      }
+      showDateTime();
+      setInterval(showDateTime, 1000);
+
+      function setDarkMode() {
+        document.body.classList.add("dark");
+      }
+
+      function setLightMode() {
+        document.body.classList.remove("dark");
+      }
+
+      // Gallery slider otomatis
+      const slider = document.getElementById("slider");
+      let index = 0;
+      setInterval(() => {
+        index = (index + 1) % 4;
+        slider.style.transform = `translateX(-${index * 100}%)`;
+      }, 3000);
+
+      // 🔍 Fungsi pencarian
+      function searchDestinasi() {
+        const input = document.getElementById("searchInput").value.toLowerCase();
+        const cards = document.querySelectorAll(".card");
+        cards.forEach((card) => {
+          const title = card.getAttribute("data-title").toLowerCase();
+          card.style.display = title.includes(input) ? "block" : "none";
+        });
+      }
+
+      // 🔘 Tombol "Lihat Detail"
+      function lihatDetail(nama) {
+        alert("Menampilkan detail destinasi: " + nama);
+      }
+    </script>
+  </body>
+</html>
